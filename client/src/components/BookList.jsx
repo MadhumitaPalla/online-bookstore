@@ -17,7 +17,7 @@ function BookList() {
   }, []);
 
   const fetchBooks = () => {
-    axios.get('http://localhost:5000/api/books')
+    axios.get('https://online-bookstore-fkdq.onrender.com/api/books')
       .then((response) => {
         setBooks(response.data);
         setLoading(false);
@@ -32,7 +32,7 @@ function BookList() {
   const handleDelete = (e, bookId) => {
     e.preventDefault();
     if (window.confirm("Are you sure you want to delete this book?")) {
-      axios.delete(`http://localhost:5000/api/books/${bookId}`)
+      axios.delete(`https://online-bookstore-fkdq.onrender.com/api/books/${bookId}`)
         .then(() => {
           setBooks(books.filter(book => book._id !== bookId));
         })

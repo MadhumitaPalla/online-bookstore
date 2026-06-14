@@ -12,7 +12,7 @@ function EditBook() {
   });
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/books/${id}`)
+    axios.get(`https://online-bookstore-fkdq.onrender.com/api/books/${id}`)
       .then((response) => {
         setFormData(response.data);
         setLoading(false);
@@ -30,7 +30,7 @@ function EditBook() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios.put(`http://localhost:5000/api/books/${id}`, formData)
+    axios.put(`https://online-bookstore-fkdq.onrender.com/api/books/${id}`, formData)
       .then(() => navigate('/'))
       .catch((err) => {
         console.error(err);
